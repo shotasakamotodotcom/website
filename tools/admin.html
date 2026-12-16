@@ -56,7 +56,7 @@ ol{padding-left:1.4em}ol li{margin-bottom:8px}
   <ol>
    <li><a id="mk" target="_blank" rel="noopener">GitHubの鍵を作るページ</a>を開く</li>
    <li>「Repository access」で <b>Only select repositories</b> を選び、<b id="rn"></b> だけにする</li>
-   <li>「Permissions」の <b>Contents</b> を <b>Read and write</b> にして、「Generate token」を押す</li>
+   <li>「Permissions」の <b>Contents</b> を <b>Read and write</b> にして、「Generate token」を押す（期限は1年で入っています）</li>
    <li>出てきた文字をここに貼る</li>
   </ol>
   <form id="lf">
@@ -305,7 +305,7 @@ $('setBtn').onclick=()=>{for(const k in F)$(k).value=site[F[k]]??'';$('sd').show
 $('sok').onclick=()=>{for(const k in F)site[F[k]]=k==='s6'?+$(k).value:$(k).value;mark(true);$('sd').close();publish()};
 $('out').onclick=()=>{store.set('site-token',null);dirty=false;location.reload()};
 function login(){$('login').hidden=false;$('app').hidden=true;$('rw').hidden=fixed;$('repo').value=repo;$('rn').textContent=repo||'このサイトのリポジトリ';
-  $('mk').href='https://github.com/settings/personal-access-tokens/new?name=website&description=website+update&contents=write'}
+  $('mk').href='https://github.com/settings/personal-access-tokens/new?name=website&description=website+update&expires_in=366&contents=write'}
 $('lf').onsubmit=async e=>{e.preventDefault();repo=$('repo').value.trim();token=$('tok').value.trim();
   if(!/^[\w.-]+\/[\w.-]+$/.test(repo)) return say('リポジトリを「ユーザー名/リポジトリ名」の形で入れてください',1);
   try{say('確認しています…',0,1);const r=await gh('');if(r.permissions&&!r.permissions.push)throw new Error('この鍵では書き込みできません。ContentsをRead and writeにしてください。');await load();store.set('site-token',token);store.set('site-repo',repo);$('tok').value='';$('msg').hidden=true}catch(x){say(x.message,1)}};
