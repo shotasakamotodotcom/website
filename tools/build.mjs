@@ -130,7 +130,7 @@ function blocks(w) {
 
 const card = (w, eager) => `<li><a href="${linkTo(w.slug)}"><img src="${esc(src(w.thumb))}" alt="${esc(w.title)}" width="300" height="400"${eager ? '' : ' loading="lazy"'}><span><b>${esc(w.title)}</b><small>${esc([w.year, w.kind, w.role].filter(Boolean).join(' / '))}</small></span></a></li>`;
 
-function page({ title, desc, file, image, body, nav, tag, index = true }) {
+function page({ title, desc, file, image, body, nav, tag, viewer, index = true }) {
   const abs = p => /^https?:/.test(p) ? p : `${origin}/${p}`;
   return `<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
@@ -151,7 +151,7 @@ ${tag ? `<p class="tag">${esc(site.tagline)}</p>` : ''}
 <main>${body}</main>
 <footer>${esc(site.footer)}</footer>
 <a class="top" href="#" aria-label="ページの先頭へ">↑</a>
-<script>{const t=document.querySelector('.top'),f=()=>t.classList.toggle('on',scrollY>600);addEventListener('scroll',f,{passive:true});f()}</script>
+<script>{const t=document.querySelector('.top'),f=()=>t.classList.toggle('on',scrollY>600);addEventListener('scroll',f,{passive:true});f()}</script>${viewer ? '\n<script src="assets/viewer.js"></script>' : ''}
 </body></html>
 `;
 }
@@ -178,7 +178,7 @@ for (const w of works) {
   const meta = [w.year, w.kind, w.role].filter(Boolean).join(' / ');
   const text = (w.blocks || []).find(b => b.type === 'text')?.text || '';
   write(`${w.slug}.html`, page({
-    title: `${w.title} - ${site.title}`, desc: (text || meta).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\s+/g, ' ').slice(0, 110), file: w.slug, image: src(w.thumb),
+    title: `${w.title} - ${site.title}`, desc: (text || meta).replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\s+/g, ' ').slice(0, 110), file: w.slug, image: src(w.thumb), viewer: (w.blocks || []).some(b => b.type === 'images'),
     body: `<article class="work"><h1>${esc(w.title)}</h1>${meta ? `<p class="meta">${esc(meta)}</p>` : ''}<div class="blocks">${blocks(w)}</div></article>
 <section class="more"><h2>You may also like</h2><ul class="grid">${others.map(o => card(o)).join('')}</ul></section>`,
   }));
