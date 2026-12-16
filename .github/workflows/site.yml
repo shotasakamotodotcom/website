@@ -1,0 +1,48 @@
+name: サイトを公開
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Adobeの画像を引っ越す（残っているときだけ）
+        run: |
+          if [ "$(node -p 'JSON.parse(require("fs").readFileSync("data/adobe-import.json","utf8")).length')" != "0" ]; then
+            mkdir -p "$RUNNER_TEMP/dep"
+            npm install --silent --prefix "$RUNNER_TEMP/dep" sharp@0.34
+            ln -s "$RUNNER_TEMP/dep/node_modules" node_modules
+            command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) || true
+            node tools/import-adobe.mjs
+            rm node_modules
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add img assets data/adobe-import.json
+            git diff --cached --quiet || git commit -m "Adobeから画像を引っ越し"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - run: node tools/build.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

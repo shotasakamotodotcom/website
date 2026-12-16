@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>作品の更新</title>
+<style>
+:root{--y:#fff700;--k:#1c1c1c;--g:#6b6b6b;--l:#d6d6d6;--r:#c4001d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f4f4f1;color:var(--k);font:16px/1.6 "Hiragino Sans","Noto Sans JP","Yu Gothic Medium",YuGothic,Meiryo,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+input:not([type=checkbox],[type=range],[type=color],[type=file]),textarea,select{width:100%;border:1px solid #8b8b8b;border-radius:6px;background:#fff;padding:9px 11px;min-height:44px}
+textarea{min-height:150px;resize:vertical;line-height:1.7}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border:1px solid var(--k);border-radius:6px;background:#fff;cursor:pointer;text-decoration:none;color:var(--k);white-space:nowrap}
+button:hover{background:#eee}.main{background:var(--k);color:#fff;font-weight:700}.main:hover{background:#444}
+button:disabled{opacity:.4;cursor:default}.danger{color:var(--r);border-color:var(--r)}
+:focus-visible{outline:3px solid #1769ff;outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--y);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 20px}
+header h1{font-size:20px;margin:0 auto 0 0}
+main{max-width:1240px;margin:0 auto;padding:22px 20px 90px}
+.card{background:#fff;border-radius:10px;padding:20px;margin-bottom:22px}
+.card h2{margin:0 0 10px;font-size:19px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 4px}label small,.hint{font-weight:400;color:var(--g);font-size:14px}
+.hint{margin:6px 0 0}
+.line{display:flex;gap:8px}.line>input{flex:1;min-width:0}
+#msg{position:fixed;inset:auto auto 20px 50%;margin:0;border:0;width:max-content;translate:-50% 0;background:var(--k);color:#fff;border-radius:8px;padding:12px 18px;max-width:min(640px,calc(100vw - 32px));box-shadow:0 6px 24px #0004}#msg.bad{background:var(--r)}#msg a{color:inherit}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;list-style:none;padding:0;margin:14px 0 0}
+#list li{background:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+#list li.over{outline:4px solid #1769ff}#list li.off img{opacity:.35}
+#list .open{display:block;border:0;border-radius:0;padding:0;text-align:left;white-space:normal;min-height:0;width:100%;flex:1}
+#list img,.ph{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#ddd}
+#list b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.45;padding:7px 8px 0;font-weight:600}#list small{display:block;padding:0 8px 6px;font-size:13px;color:var(--g)}
+.mv{display:flex;border-top:1px solid var(--l)}.mv button{flex:1;border:0;border-radius:0;padding:0;font-size:14px}
+.badge{position:absolute;left:6px;top:6px;background:var(--y);font-size:13px;font-weight:700;border-radius:4px;padding:1px 7px}
+dialog{border:0;padding:0;border-radius:12px;width:min(980px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto}dialog::backdrop{background:#000a}
+.bar{position:sticky;top:0;z-index:3;background:var(--y);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 18px}.bar strong{margin-right:auto;font-size:18px}
+.cols{display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;padding:18px}
+.crop{width:240px;height:320px;position:relative;overflow:hidden;background:#ddd;touch-action:none;border-radius:4px}.crop img{position:absolute;left:0;top:0;max-width:none;user-select:none;-webkit-user-drag:none}.crop.can{cursor:grab}
+.three{display:grid;grid-template-columns:100px 110px 1fr;gap:10px}
+.block{border:1px solid var(--l);border-radius:8px;padding:12px;margin-bottom:12px}
+.block>div:first-child{display:flex;gap:6px;align-items:center;margin-bottom:8px}.block>div:first-child strong{margin-right:auto}.block>div:first-child button{min-height:36px;padding:2px 11px}
+.pics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.pics div{position:relative}.pics img{height:84px;min-width:60px;background:#ddd;display:block;border-radius:4px}.pics button{position:absolute;right:3px;top:3px;min-height:28px;width:28px;padding:0;border-radius:50%;line-height:1}
+.drop{border:2px dashed #999;border-radius:8px;text-align:center;padding:12px;color:var(--g);font-size:14px;cursor:pointer;display:block;margin:0;font-weight:400}.drop:hover,.drop.over{border-color:#1769ff;color:#1769ff}.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.add{display:flex;flex-wrap:wrap;gap:8px}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;min-height:44px;margin:8px 0 0}.chk input{width:20px;height:20px}
+ol{padding-left:1.4em}ol li{margin-bottom:8px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.crop{margin:auto}.three{grid-template-columns:1fr 1fr}.three>div:last-child{grid-column:1/-1}main{padding-inline:12px}#list{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}header{padding-inline:12px}}
+</style></head><body>
+<header><h1>作品の更新</h1>
+ <a class="btn" href="./" id="view">サイトを見る</a>
+ <button id="setBtn" hidden>サイト設定</button>
+ <button class="main" id="save" hidden disabled>公開する</button></header>
+<main>
+ <section class="card" id="login" hidden>
+  <h2>この端末で更新できるようにする</h2>
+  <p>最初の1回だけ、GitHubの「鍵」（トークン）を入れます。次からはこのページを開くだけです。</p>
+  <ol>
+   <li><a id="mk" target="_blank" rel="noopener">GitHubの鍵を作るページ</a>を開く</li>
+   <li>「Repository access」で <b>Only select repositories</b> を選び、<b id="rn"></b> だけにする</li>
+   <li>「Permissions」の <b>Contents</b> を <b>Read and write</b> にして、「Generate token」を押す</li>
+   <li>出てきた文字をここに貼る</li>
+  </ol>
+  <form id="lf">
+   <div id="rw"><label for="repo">リポジトリ <small>ユーザー名/リポジトリ名</small></label><input id="repo" autocomplete="off" spellcheck="false"></div>
+   <label for="tok">鍵</label><div class="line"><input id="tok" type="password" autocomplete="off" required><button class="main">はじめる</button></div>
+   <p class="hint">鍵はこのブラウザの中だけに保存されます。共用のパソコンでは使わないでください。</p>
+  </form>
+ </section>
+ <div id="app" hidden>
+  <section class="card"><h2>作品を追加</h2>
+   <form id="af" class="line"><input id="url" inputmode="url" aria-label="動画のURL" placeholder="YouTubeかVimeoのURLを貼る"><button class="main">追加</button></form>
+   <p class="hint">タイトルとサムネイルは自動で入ります。動画がない作品は、空のまま「追加」を押してください。</p></section>
+  <div class="line" style="align-items:center"><h2 style="margin:0;font-size:19px;white-space:nowrap" id="cnt"></h2><input id="q" type="search" aria-label="作品を探す" placeholder="タイトルで探す" style="max-width:300px;margin-left:auto"></div>
+  <p class="hint">押すと編集。ドラッグか下の矢印で並べ替え。</p>
+  <ul id="list"></ul>
+ </div>
+</main>
+<dialog id="ed"><form method="dialog" id="ef">
+ <div class="bar"><strong id="et"></strong><button type="button" id="no">やめる</button><button type="button" id="ok">あとで公開</button><button type="button" class="main" id="go">公開する</button></div>
+ <div class="cols"><div>
+   <div class="crop" id="crop"></div>
+   <div id="zw" hidden><label for="zoom">拡大 <small>ドラッグで位置調整</small></label><input type="range" id="zoom" min="1" max="4" step="0.01" value="1" style="width:240px"></div>
+   <label class="drop" style="margin-top:12px;width:240px" id="td">サムネイル画像を選ぶ<br>ここにドロップでもOK<input type="file" accept="image/*" id="tf"></label>
+   <button type="button" id="fromv" style="width:240px;margin-top:8px">動画から取り直す</button>
+  </div><div>
+   <label for="ti" style="margin-top:0">タイトル</label><input id="ti">
+   <div class="three"><div><label for="yr">年</label><input id="yr" inputmode="numeric"></div><div><label for="kd">種類</label><input id="kd" list="kds" placeholder="MV"><datalist id="kds"></datalist></div><div><label for="rl">役割</label><input id="rl" list="rls" placeholder="Director"><datalist id="rls"></datalist></div></div>
+   <label style="margin-top:22px">中身 <small>上から順に表示されます</small></label><div id="bl"></div>
+   <div class="add"><button type="button" data-add="text">＋文章</button><button type="button" data-add="images">＋画像</button><button type="button" data-add="video">＋動画</button></div>
+   <label for="sl" style="margin-top:22px">URL名 <small>半角の英数字とハイフン</small></label><input id="sl" spellcheck="false" autocapitalize="off">
+   <label class="chk"><input type="checkbox" id="hd">サイトに表示しない</label>
+   <p class="hint">解禁前の作品は、ここに入れないでください。非表示にしてもGitHub側では誰でも見られます。</p>
+   <p id="dw" style="margin-top:24px"><button type="button" class="danger" id="del">この作品を削除</button> <span id="sure" hidden>本当に削除？ <button type="button" class="danger" id="del2">削除する</button></span></p>
+  </div></div></form></dialog>
+<dialog id="sd"><form method="dialog"><div class="bar"><strong>サイト設定</strong><button type="button" id="sno">やめる</button><button type="button" class="main" id="sok">公開する</button></div>
+ <div style="padding:4px 18px 20px">
+  <label for="s1">サイト名</label><input id="s1"><label for="s2">肩書き</label><input id="s2"><label for="s3">検索結果に出る説明</label><input id="s3">
+  <label for="s4">Contactの文章</label><textarea id="s4"></textarea>
+  <label for="s5">背景色</label><input type="color" id="s5" style="width:80px;height:44px">
+  <label for="s6">スマホで横に並べる数</label><select id="s6"><option>1</option><option>2</option><option>3</option></select>
+  <p style="margin-top:26px"><button type="button" id="out">この端末から鍵を消す</button></p></div></form></dialog>
+<div id="msg" role="status" popover="manual" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i), el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+const DEMO=document.documentElement.dataset.demo==='1';
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+const REPO='__REPO__', fixed=/^[\w.-]+\/[\w.-]+$/.test(REPO);
+let repo=fixed?REPO:store.get('site-repo')||'', token='', works=[], site={}, base={}, pend={}, dirty=false, busy=false;
+
+let mt;const say=(t,bad,keep)=>{clearTimeout(mt);const m=$('msg');m.replaceChildren(...[].concat(t));m.className=bad?'bad':'';m.hidden=false;if(m.matches(':popover-open'))m.hidePopover();m.showPopover();if(!keep)mt=setTimeout(()=>m.hidden=true,bad?12000:5000)};
+async function gh(p,body,method){
+  const r=await fetch(`https://api.github.com/repos/${repo}${p&&'/'+p}`,{method:method||(body?'POST':'GET'),cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:`Bearer ${token}`},body:body&&JSON.stringify(body)});
+  if(r.ok) return r.json();
+  const e=new Error(r.status===401?'鍵が無効か、期限切れです。新しい鍵を作って入れ直してください。':r.status===403||r.status===404?'この鍵ではアクセスできません。リポジトリの選択と、ContentsのRead and writeを確認してください。':`GitHubとの通信に失敗しました（${r.status}）`);
+  e.status=r.status;throw e;
+}
+const b64text=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const b64blob=b=>new Promise((y,n)=>{const f=new FileReader;f.onload=()=>y(f.result.split(',')[1]);f.onerror=n;f.readAsDataURL(b)});
+async function head(){
+  const ref=await gh('git/ref/heads/main'), c=await gh('git/commits/'+ref.object.sha), t=await gh(`git/trees/${c.tree.sha}?recursive=1`);
+  return {commit:ref.object.sha,tree:c.tree.sha,files:new Map(t.tree.filter(x=>x.type==='blob').map(x=>[x.path,x.sha]))};
+}
+async function load(){
+  if(DEMO){const d=await (await fetch('demo.json')).json();works=d.works;site=d.site}
+  else{
+    const h=await head(), g=async p=>b64text((await gh('git/blobs/'+h.files.get(p))).content);
+    if(!h.files.has('data/works.json')) throw new Error('作品データが見つかりません。リポジトリを確認してください。');
+    const [w,s]=await Promise.all([g('data/works.json'),g('data/site.json')]);
+    works=JSON.parse(w);site=JSON.parse(s);base={w,s,ws:h.files.get('data/works.json'),ss:h.files.get('data/site.json')};
+  }
+  pend={};mark(false);$('login').hidden=true;$('app').hidden=$('save').hidden=$('setBtn').hidden=false;draw();
+}
+function mark(d){dirty=d;$('save').disabled=!d||busy;$('save').textContent=busy?'公開しています…':d?'公開する':'変更なし'}
+addEventListener('beforeunload',e=>{if(dirty&&!DEMO)e.preventDefault()});
+
+// ---- 公開 ----
+const refs=ws=>new Set(ws.flatMap(w=>[w.thumb,...(w.blocks||[]).flatMap(b=>b.items||(b.url?[b.url]:[]))]).filter(p=>/^img\//.test(p||'')));
+async function publish(){
+  if(DEMO){mark(false);return say('これは見本なので、実際には公開されません。')}
+  if(busy||!dirty) return;
+  busy=true;mark(true);
+  try{
+    const wt=JSON.stringify(works,null,1)+'\n', st=JSON.stringify(site,null,1)+'\n', use=refs(works), old=refs(JSON.parse(base.w));
+    const up=Object.entries(pend).filter(([p])=>use.has(p)), shas={};
+    for(const [i,[p,b]] of up.entries()){say(`画像を送っています ${i+1}/${up.length}`,0,1);shas[p]=(await gh('git/blobs',{content:await b64blob(b),encoding:'base64'})).sha}
+    say('公開しています…',0,1);
+    for(let n=0;;n++){
+      const h=await head();
+      if(h.files.get('data/works.json')!==base.ws||h.files.get('data/site.json')!==base.ss) throw new Error('ほかの端末で先に更新されています。このページを読み込み直してから、もう一度編集してください。');
+      const tree=Object.entries(shas).map(([path,sha])=>({path,mode:'100644',type:'blob',sha}));
+      if(wt!==base.w) tree.push({path:'data/works.json',mode:'100644',type:'blob',content:wt});
+      if(st!==base.s) tree.push({path:'data/site.json',mode:'100644',type:'blob',content:st});
+      for(const p of old) if(!use.has(p)&&h.files.has(p)) tree.push({path:p,mode:'100644',type:'blob',sha:null});
+      if(!tree.length){busy=false;mark(false);say('変更はありません');return}
+      const t=await gh('git/trees',{base_tree:h.tree,tree});
+      const c=await gh('git/commits',{message:'サイトを更新',tree:t.sha,parents:[h.commit]});
+      try{await gh('git/refs/heads/main',{sha:c.sha},'PATCH')}catch(e){if(e.status===422&&n<3)continue;throw e}
+      const f=new Map((await gh(`git/trees/${t.sha}?recursive=1`)).tree.map(x=>[x.path,x.sha]));
+      base={w:wt,s:st,ws:f.get('data/works.json'),ss:f.get('data/site.json')};
+      busy=false;mark(false);watch(c.sha);return;
+    }
+  }catch(e){busy=false;mark(true);say(e.message||'公開できませんでした',1)}
+}
+async function watch(sha){
+  say('保存しました。1〜2分でサイトに反映されます。',0,1);
+  for(let i=0;i<20;i++){
+    await new Promise(r=>setTimeout(r,12000));
+    try{const r=(await gh('actions/runs?head_sha='+sha)).workflow_runs?.[0];
+      if(r?.status==='completed'){
+        if(r.conclusion==='success') say(['公開しました。',el('a',{href:'./',target:'_blank',textContent:'サイトを見る'})]);
+        else if(r.conclusion!=='cancelled') say(['反映に失敗しました。',el('a',{href:r.html_url,target:'_blank',rel:'noopener',textContent:'GitHubで原因を見る'})],1,1);
+        return}
+    }catch{break}
+  }
+  say('保存しました。少し待ってからサイトを確認してください。');
+}
+
+// ---- 一覧 ----
+const pic=p=>{const i=el('img',{alt:'',loading:'lazy',draggable:false});
+  if(pend[p]) i.src=URL.createObjectURL(pend[p]);
+  else{let n=0;i.onerror=()=>{if(DEMO||n++){i.onerror=null;return}i.src=`https://raw.githubusercontent.com/${repo}/main/${p}`};i.src=p||'data:,'}
+  return i};
+let from=null;
+function move(a,b){if(b<0||b>=works.length||a===b)return;works.splice(b,0,works.splice(a,1)[0]);mark(true);draw()}
+function draw(){
+  const q=$('q').value.trim().toLowerCase();$('cnt').textContent=`作品 ${works.length}件`;
+  $('list').replaceChildren(...works.map((w,i)=>{
+    if(q&&!w.title.toLowerCase().includes(q)) return '';
+    const o=el('button',{className:'open',type:'button',onclick:()=>edit(i)},pic(w.thumb),el('b',{textContent:w.title}),el('small',{textContent:[w.year,w.kind].filter(Boolean).join(' / ')}));
+    const b=(t,l,f)=>el('button',{type:'button',textContent:t,ariaLabel:l,title:l,onclick:f});
+    const li=el('li',{draggable:true,className:w.hidden?'off':''},o);
+    if(w.hidden) li.append(el('span',{className:'badge',textContent:'非表示'}));
+    if(!q) li.append(el('div',{className:'mv'},b('⇤','先頭へ',()=>move(i,0)),b('←','前へ',()=>move(i,i-1)),b('→','後ろへ',()=>move(i,i+1))));
+    li.ondragstart=e=>{from=i;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',w.slug)};
+    li.ondragover=e=>{if(from!==null){e.preventDefault();li.classList.add('over')}};li.ondragleave=()=>li.classList.remove('over');
+    li.ondrop=e=>{e.preventDefault();li.classList.remove('over');if(from!==null)move(from,i);from=null};li.ondragend=()=>from=null;
+    return li}).filter(Boolean));
+}
+
+// ---- 動画の情報 ----
+const yt=u=>(u||'').match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([\w-]{6,})/)?.[1];
+const vm=u=>/vimeo\.com\/(?:video\/)?\d+/.test(u||'');
+async function info(u){
+  if(!yt(u)&&!vm(u)) throw 0;
+  const r=await fetch((yt(u)?'https://www.youtube.com/oembed?format=json&url=':'https://vimeo.com/api/oembed.json?width=1280&url=')+encodeURIComponent(yt(u)?'https://www.youtube.com/watch?v='+yt(u):u));
+  if(!r.ok) throw 0;return r.json();
+}
+async function still(u){
+  const id=yt(u), c=id?['maxresdefault','sddefault','hqdefault'].map(n=>`https://i.ytimg.com/vi/${id}/${n}.jpg`):[(await info(u)).thumbnail_url];
+  for(const x of c){try{const r=await fetch(x);if(r.ok)return await r.blob()}catch{}}
+  throw 0;
+}
+
+// ---- 画像 ----
+const bmp=async b=>{const i=new Image;i.src=URL.createObjectURL(b);await i.decode();return i};
+async function shrink(file,max=1920){
+  const i=await bmp(file),k=Math.min(1,max/Math.max(i.naturalWidth,i.naturalHeight)),c=el('canvas',{width:Math.round(i.naturalWidth*k),height:Math.round(i.naturalHeight*k)}),x=c.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);
+  return new Promise(y=>c.toBlob(y,'image/jpeg',.87));
+}
+let cr=null;
+async function setCrop(blob){const i=await bmp(blob);cr={i,z:1,x:.5,y:.5};i.draggable=false;$('crop').replaceChildren(i);$('crop').classList.add('can');$('zw').hidden=false;$('zoom').value=1;lay()}
+function lay(){const k=Math.max(240/cr.i.naturalWidth,320/cr.i.naturalHeight)*cr.z,w=cr.i.naturalWidth*k,h=cr.i.naturalHeight*k;
+  cr.x=Math.min(1,Math.max(0,cr.x));cr.y=Math.min(1,Math.max(0,cr.y));cr.k=k;cr.ox=(w-240)*cr.x;cr.oy=(h-320)*cr.y;cr.fx=w-240;cr.fy=h-320;
+  Object.assign(cr.i.style,{width:w+'px',height:h+'px',transform:`translate(${-cr.ox}px,${-cr.oy}px)`})}
+$('zoom').oninput=e=>{cr.z=+e.target.value;lay()};
+$('crop').onpointerdown=e=>{if(!cr)return;const p=$('crop');p.setPointerCapture(e.pointerId);let a=e.clientX,b=e.clientY;
+  p.onpointermove=m=>{if(cr.fx>0)cr.x-=(m.clientX-a)/cr.fx;if(cr.fy>0)cr.y-=(m.clientY-b)/cr.fy;a=m.clientX;b=m.clientY;lay()};p.onpointerup=p.onpointercancel=()=>p.onpointermove=null};
+const cropped=()=>{const c=el('canvas',{width:900,height:1200}),x=c.getContext('2d');x.imageSmoothingQuality='high';x.fillStyle='#fff';x.fillRect(0,0,900,1200);x.drawImage(cr.i,cr.ox/cr.k,cr.oy/cr.k,240/cr.k,320/cr.k,0,0,900,1200);return new Promise(y=>c.toBlob(y,'image/jpeg',.87))};
+function drop(z,f){const go=l=>{const a=[...l].filter(x=>x.type.startsWith('image/'));if(a.length)f(a)};
+  z.ondragover=e=>{e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');z.ondrop=e=>{e.preventDefault();z.classList.remove('over');go(e.dataTransfer.files)};
+  const i=z.querySelector('input');i.onchange=()=>{go(i.files);i.value=''}}
+const badpic=()=>say('この画像は読み込めませんでした。JPEGかPNGで試してください。',1);
+drop($('td'),a=>setCrop(a[0]).catch(badpic));
+
+// ---- 編集 ----
+let cur=null,at=-1,tmp={};
+const uniq=s=>{let r=s,n=2;const ng=new Set(['index','work','contact','admin','404','assets','img','data',...works.filter((_,i)=>i!==at).map(w=>w.slug)]);while(ng.has(r))r=`${s}-${n++}`;return r};
+const day=()=>{const d=new Date;return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`};
+const slugify=t=>{const s=t.toLowerCase().normalize('NFKC').replace(/official|music ?video|full|mv/g,' ').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50).replace(/-+$/,'');return uniq(s.length>2?s:'work-'+day())};
+function edit(i,w){
+  at=i;cur=structuredClone(w||works[i]);tmp={};cr=null;
+  $('et').textContent=w?'作品を追加':'作品を編集';$('ti').value=cur.title;$('yr').value=cur.year||'';$('kd').value=cur.kind||'';$('rl').value=cur.role||'';$('sl').value=cur.slug;$('hd').checked=!!cur.hidden;
+  for(const [id,k] of [['kds','kind'],['rls','role']]) $(id).replaceChildren(...[...new Set(works.map(x=>x[k]).filter(Boolean))].map(v=>el('option',{value:v})));
+  $('dw').hidden=!!w;$('sure').hidden=true;$('zw').hidden=true;$('crop').classList.remove('can');
+  const p=cur.thumb?pic(cur.thumb):el('div',{className:'ph'});Object.assign(p.style,{width:'240px',height:'320px'});$('crop').replaceChildren(p);
+  drawB();$('ed').showModal();$('ed').scrollTop=0;
+}
+const names={text:'文章',images:'画像',video:'動画'};
+function drawB(){
+  const B=cur.blocks;
+  $('fromv').hidden=!B.some(b=>yt(b.url)||vm(b.url));
+  $('bl').replaceChildren(...B.map((b,i)=>{
+    const t=(x,l,f,d)=>el('button',{type:'button',textContent:x,ariaLabel:l,title:l,disabled:!!d,onclick:()=>{f();drawB()}});
+    const sw=j=>()=>{[B[i],B[j]]=[B[j],B[i]]};
+    const box=el('div',{className:'block'},el('div',{},el('strong',{textContent:names[b.type]}),t('↑','上へ',sw(i-1),!i),t('↓','下へ',sw(i+1),i===B.length-1),t('×','外す',()=>B.splice(i,1))));
+    if(b.type==='text'){
+      box.append(el('textarea',{value:b.text,ariaLabel:'文章',placeholder:'スタッフクレジットやコメント。URLはそのまま貼ればリンクになります',oninput:e=>b.text=e.target.value}));
+      const c=el('input',{type:'checkbox',checked:b.align==='center',onchange:e=>b.align=e.target.checked?'center':'left'});box.append(el('label',{className:'chk'},c,'中央揃え'));
+    }else if(b.type==='video'){
+      if(/^img\//.test(b.url)) box.append(el('p',{className:'hint',textContent:'サイトに直接置いてある動画ファイルです（'+b.url.split('/').pop()+'）'}));
+      else box.append(el('input',{value:b.url,ariaLabel:'動画のURL',placeholder:'YouTubeかVimeoのURL',oninput:e=>{b.url=e.target.value.trim();$('fromv').hidden=!cur.blocks.some(b=>yt(b.url)||vm(b.url))}}));
+    }else{
+      const P=el('div',{className:'pics'},...b.items.map((p,n)=>el('div',{},tmp[p]?el('img',{src:URL.createObjectURL(tmp[p]),alt:''}):pic(p),t('×','この画像を外す',()=>b.items.splice(n,1)))));
+      const d=el('label',{className:'drop'},'画像を選ぶ（まとめてOK）。ドロップでもOK',el('input',{type:'file',accept:'image/*',multiple:true}));
+      const slug=cur.slug;
+      drop(d,async fs=>{for(const f of fs){try{const p=`img/${slug}/${Date.now().toString(36)}${Math.random().toString(36).slice(2,5)}.jpg`;tmp[p]=await shrink(f);b.items.push(p)}catch{badpic()}}drawB()});
+      box.append(P,d);
+    }
+    return box}));
+}
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const t=b.dataset.add;cur.blocks.push(t==='text'?{type:t,align:'left',text:''}:t==='images'?{type:t,items:[]}:{type:t,url:''});drawB()});
+$('fromv').onclick=async()=>{try{await setCrop(await still(cur.blocks.map(b=>b.url).find(u=>yt(u)||vm(u))))}catch{say('動画からサムネイルを取れませんでした。画像を選んでください。',1)}};
+async function apply(){
+  cur.title=$('ti').value.trim();cur.year=$('yr').value.trim();cur.kind=$('kd').value.trim();cur.role=$('rl').value.trim();const s=$('sl').value.trim();
+  if(!cur.title){say('タイトルを入れてください',1);$('ti').focus();return false}
+  if(!/^[a-z0-9][a-z0-9-]*$/i.test(s)||uniq(s)!==s){say('このURL名は使えません。半角の英数字とハイフンで、ほかの作品と違う名前にしてください。',1);$('sl').focus();return false}
+  const ng=cur.blocks.find(b=>b.type==='video'&&b.url&&!/^img\//.test(b.url)&&!yt(b.url)&&!vm(b.url));
+  if(ng){say('動画はYouTubeかVimeoのURLを入れてください',1);return false}
+  if(!cr&&!cur.thumb){say('サムネイル画像を選んでください',1);return false}
+  cur.slug=s;if($('hd').checked)cur.hidden=true;else delete cur.hidden;
+  if(cr){const p=`img/${s}/thumb-${Date.now().toString(36)}.jpg`;pend[p]=await cropped();cur.thumb=p}
+  Object.assign(pend,tmp);
+  cur.blocks=cur.blocks.filter(b=>b.type==='text'?b.text.trim():b.type==='images'?b.items.length:b.url);
+  if(at<0)works.unshift(cur);else works[at]=cur;
+  mark(true);draw();$('ed').close();return true;
+}
+$('ok').onclick=apply;$('go').onclick=async()=>{if(await apply())publish()};$('no').onclick=()=>$('ed').close();
+$('del').onclick=()=>$('sure').hidden=false;$('del2').onclick=()=>{works.splice(at,1);mark(true);draw();$('ed').close();say('削除しました。「公開する」を押すとサイトから消えます。')};
+$('ef').onsubmit=e=>e.preventDefault();
+$('af').onsubmit=async e=>{e.preventDefault();const u=$('url').value.trim();
+  if(u&&!yt(u)&&!vm(u)) return say('YouTubeかVimeoのURLを貼ってください',1);
+  at=-1;let t='',im=null;
+  if(u){say('動画の情報を取っています…',0,1);[t,im]=await Promise.all([info(u).then(x=>x.title).catch(()=>''),still(u).catch(()=>null)]);$('msg').hidden=true}
+  edit(-1,{slug:slugify(t),title:t,year:String(new Date().getFullYear()),kind:'MV',role:'Director',thumb:'',blocks:[...(u?[{type:'video',url:u}]:[]),{type:'text',align:'center',text:''}]});
+  if(im) await setCrop(im).catch(()=>{});
+  if(u&&!t) say('動画の情報を自動で取れませんでした。タイトルを手で入れてください。',1);
+  $('url').value='';
+};
+$('q').oninput=draw;$('save').onclick=publish;
+
+// ---- 設定とログイン ----
+const F={s1:'title',s2:'tagline',s3:'description',s4:'contact',s5:'background',s6:'mobileColumns'};
+$('setBtn').onclick=()=>{for(const k in F)$(k).value=site[F[k]]??'';$('sd').showModal()};$('sno').onclick=()=>$('sd').close();
+$('sok').onclick=()=>{for(const k in F)site[F[k]]=k==='s6'?+$(k).value:$(k).value;mark(true);$('sd').close();publish()};
+$('out').onclick=()=>{store.set('site-token',null);dirty=false;location.reload()};
+function login(){$('login').hidden=false;$('app').hidden=true;$('rw').hidden=fixed;$('repo').value=repo;$('rn').textContent=repo||'このサイトのリポジトリ';
+  $('mk').href='https://github.com/settings/personal-access-tokens/new?name=website&description=website+update&contents=write'}
+$('lf').onsubmit=async e=>{e.preventDefault();repo=$('repo').value.trim();token=$('tok').value.trim();
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)) return say('リポジトリを「ユーザー名/リポジトリ名」の形で入れてください',1);
+  try{say('確認しています…',0,1);const r=await gh('');if(r.permissions&&!r.permissions.push)throw new Error('この鍵では書き込みできません。ContentsをRead and writeにしてください。');await load();store.set('site-token',token);store.set('site-repo',repo);$('tok').value='';$('msg').hidden=true}catch(x){say(x.message,1)}};
+token=store.get('site-token')||'';
+if(DEMO||(token&&repo)) load().catch(e=>{say(e.message,1);login()}); else login();
+}
+</script></body></html>
