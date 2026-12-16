@@ -49,11 +49,16 @@ footer{padding:28px 20px;text-align:center;font-size:16px;color:var(--sub)}
 .top.on{opacity:1;visibility:visible}
 
 .row a{cursor:zoom-in}
-.viewer{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:24px;border:0;background:none;cursor:zoom-out}
+.viewer{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:24px;border:0;background:none;cursor:zoom-out;overflow:hidden;touch-action:pinch-zoom}
 .viewer[open]{display:grid;place-items:center;animation:viewer .16s}
 .viewer::backdrop{background:#000c;animation:viewer .16s}
-.viewer img{width:auto;height:auto;max-width:calc(100vw - 48px);max-height:calc(100dvh - 48px);cursor:default}
-.viewer button{position:fixed;top:14px;right:14px;z-index:1;width:48px;height:48px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#000000a6;cursor:pointer}
+.viewer img{width:auto;height:auto;max-width:calc(100vw - 168px);max-height:calc(100dvh - 48px);cursor:default;background:#ffffff1a}
+.viewer.single img{max-width:calc(100vw - 48px)}
+.viewer button{position:fixed;z-index:1;width:48px;height:48px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#000000a6;cursor:pointer}
+.viewer .x{top:14px;right:14px}
+.viewer .prev,.viewer .next{top:calc(50dvh - 24px)}.viewer .prev{left:18px}.viewer .next{right:18px}
+.viewer p{position:fixed;left:18px;top:20px;margin:0;padding:4px 14px;border-radius:99px;background:#000000a6;color:#fff;font-size:16px;line-height:1.6;pointer-events:none}
+.viewer.single :is(.prev,.next,p){display:none}
 .viewer button:hover{background:#000}
 .viewer button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .viewer svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round}
@@ -69,6 +74,7 @@ html:has(.viewer[open]){overflow:hidden}
  .work h1{margin-top:24px;font-size:20px}.blocks{margin-top:28px;padding:0 8px;gap:8px}
  .row.many{flex-wrap:wrap}.row.many>*{flex:1 1 calc(50% - 4px)}
  .text{padding:0 10px;font-size:16px}
- .viewer{padding:8px}.viewer img{max-width:calc(100vw - 16px);max-height:calc(100dvh - 150px)}
+ .viewer{padding:8px}.viewer img,.viewer.single img{max-width:calc(100vw - 16px);max-height:calc(100dvh - 150px)}
+ .viewer .prev,.viewer .next{top:auto;bottom:14px}
 }
 @media(prefers-reduced-motion:reduce){*,::backdrop{transition:none!important;animation:none!important}}
