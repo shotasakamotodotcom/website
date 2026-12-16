@@ -128,7 +128,7 @@
   "slug": "mv-3",
   "title": "瀬名ちひろ「ばず らいふ イヤー！」MV",
   "year": "2024",
-  "kind": "",
+  "kind": "MV",
   "role": "Director/Camera/CG/Edit",
   "thumb": "img/mv-3/thumb.jpg",
   "blocks": [
@@ -242,7 +242,7 @@
   "slug": "16605bd9b16c0a",
   "title": "アート＆サイエンスフェスティバル 太陽の塔 プロジェクションマッピング映像",
   "year": "2024",
-  "kind": "",
+  "kind": "Movie",
   "role": "",
   "thumb": "img/16605bd9b16c0a/thumb.jpg",
   "blocks": [
@@ -279,8 +279,8 @@
   "slug": "mv-2",
   "title": "【MV】わーいわいわい わいわいわい！",
   "year": "2024",
-  "kind": "",
-  "role": "",
+  "kind": "MV",
+  "role": "Director/CG/Edit",
   "thumb": "img/mv-2/thumb.jpg",
   "blocks": [
    {
@@ -317,8 +317,8 @@
   "slug": "wiennerstop-speedmusic-video",
   "title": "Wienners『TOP SPEED』Music Video",
   "year": "2023",
-  "kind": "",
-  "role": "",
+  "kind": "MV",
+  "role": "Director/Camera/CG/Edit",
   "thumb": "img/wiennerstop-speedmusic-video/thumb.jpg",
   "blocks": [
    {
@@ -362,8 +362,8 @@
   "slug": "music-video",
   "title": "みゆはん「化け猫ビート」【Music Video】",
   "year": "2023",
-  "kind": "",
-  "role": "",
+  "kind": "MV",
+  "role": "Director/Camera/CG/Edit",
   "thumb": "img/music-video/thumb.jpg",
   "blocks": [
    {
@@ -446,8 +446,8 @@
   "slug": "me-1st-mv-full",
   "title": "≠ME（ノットイコールミー）/ 1st アルバム収録『偶然シンフォニー』【MV full】",
   "year": "2024",
-  "kind": "",
-  "role": "",
+  "kind": "MV",
+  "role": "Director",
   "thumb": "img/me-1st-mv-full/thumb.jpg",
   "blocks": [
    {
@@ -474,8 +474,8 @@
   "slug": "mvappare",
   "title": "【MV】『なんとかなーれファンファーレ』/Appare!",
   "year": "2023",
-  "kind": "",
-  "role": "",
+  "kind": "MV",
+  "role": "Director/CG/Edit",
   "thumb": "img/mvappare/thumb.jpg",
   "blocks": [
    {
@@ -499,8 +499,8 @@
   "slug": "mv-ezoshika-gourmet-club",
   "title": "【MV】『おいッ！』- Ezoshika Gourmet Club",
   "year": "2023",
-  "kind": "",
-  "role": "",
+  "kind": "MV",
+  "role": "Director/Edit",
   "thumb": "img/mv-ezoshika-gourmet-club/thumb.jpg",
   "blocks": [
    {
@@ -541,7 +541,7 @@
   "title": "クマリデパート / 2060年チェリーブロッサムの旅 / MUSIC VIDEO",
   "year": "2023",
   "kind": "MV",
-  "role": "Director/3DCG",
+  "role": "Director/CG/Edit",
   "thumb": "img/2060-music-video/thumb.jpg",
   "blocks": [
    {
@@ -580,7 +580,7 @@
   "title": "femme fatale「だいしきゅーだいしゅき」Music Video",
   "year": "2022",
   "kind": "MV",
-  "role": "Director",
+  "role": "Director/CG/Edit",
   "thumb": "img/femme-fatalemusic-video/thumb.jpg",
   "blocks": [
    {
@@ -635,7 +635,7 @@
   "title": "MAD TRIGGER CREW「Scarface」MV",
   "year": "2022",
   "kind": "MV",
-  "role": "Director",
+  "role": "Director/CG/Edit",
   "thumb": "img/mad-trigger-crewscarfacemv/thumb.jpg",
   "blocks": [
    {
@@ -684,7 +684,7 @@
   "title": "QUEENDOM / チキチキバンバン (MUSIC VIDEO)【TVアニメ「パリピ孔明」OPテーマ】",
   "year": "2022",
   "kind": "MV",
-  "role": "Director",
+  "role": "Director/CG/Edit",
   "thumb": "img/queendom-music-videotvop/thumb.jpg",
   "blocks": [
    {
@@ -735,7 +735,7 @@
   "title": "KFC にんにく醤油チキン Twitter CM",
   "year": "2022",
   "kind": "PR",
-  "role": "Director",
+  "role": "Director/CG/Edit",
   "thumb": "img/kfc-twitter-cm/thumb.jpg",
   "blocks": [
    {
@@ -791,7 +791,7 @@
   "title": "ABC-MART GRAND STAGE プロモーションMOVIE 2021 SALE",
   "year": "2021",
   "kind": "PR",
-  "role": "Director",
+  "role": "Director/Camera/CG/Edit",
   "thumb": "img/abc-mart-grand-stage-movie-2021-sale/thumb.jpg",
   "blocks": [
    {
